@@ -19,6 +19,7 @@ class Node:
             raise Exception("Linked list has a cycle or is too large")
 
 
+# Recursive approach
 def shuffle(head):
     # If list is empty or has one element there is no need to shuffle
     if head is None or head.next is None:
@@ -37,6 +38,36 @@ def shuffle(head):
 
     return new_head
 
+# Iterative approach
+def shuffle(head):
+    # If list is empty or has one element there is no need to shuffle
+    if head is None or head.next is None:
+        return head
+
+    new_head = None
+    previous_node = None
+    current_node = head
+
+    while current_node and current_node.next:
+        new_second = current_node
+        new_first = current_node.next
+        
+        # If this is the first pair, set the new head
+        if head == current_node:
+            new_head = new_first
+
+        # Swap the node positions
+        new_second.next = new_first.next
+        new_first.next = new_second
+        # Link the previous pair to the current swapped pair
+        if previous_node:
+            previous_node.next = new_first
+
+        # Move to the next pair
+        previous_node = new_second
+        current_node = new_second.next
+
+    return new_head
 
 # Input: a->b->c->d->e->f
 # Output: b->a->d->c->f->e
